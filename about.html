@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How it works — How Wrong</title>
+<meta name="description" content="Where the numbers come from, what the agent does step by step, and the places it refuses to answer.">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="wrap" style="padding-top:64px">
+  <h1 style="font-size:clamp(40px,8vw,72px)">How it works</h1>
+  <p class="lede" style="max-width:26em;margin-left:0;text-align:left">
+    Nothing here predicts anything. It reports how wrong real forecasts were, and
+    puts that miss around the number somebody gave you.</p>
+
+  <section class="card">
+    <h2>Where the numbers come from</h2>
+    <p class="note">
+      Every figure is read straight out of <b>Error Statistics for the Survey of
+      Professional Forecasters</b>, published by the Real-Time Data Research Center
+      at the Federal Reserve Bank of Philadelphia (author Tom Stark, released
+      22&nbsp;August&nbsp;2025). The survey has asked professional forecasters for
+      their projections every quarter since 1968, and the Philadelphia Fed scores
+      those projections against what the economy actually did.<br><br>
+      We use their "Latest Vintage" table — the outcome as we now know it — and the
+      longest sample available for each variable:<br><br>
+      Inflation (CPI): 105 forecasts, 1997 to 2023.<br>
+      Unemployment rate: 153 forecasts, 1985 to 2023.<br>
+      Real GDP growth: 152 forecasts, 1985 to 2023.<br>
+      Three-month Treasury bill: 153 forecasts, 1985 to 2023.<br><br>
+      That is <b>563 forecasts</b> in total. Outcomes come from the Bureau of Labor
+      Statistics and the BEA. The Philadelphia Fed paused updating these statistics
+      after the 2025 federal government shutdown, so 22&nbsp;August&nbsp;2025 is the
+      newest release there is.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>What the agent does, in order</h2>
+    <p class="note">
+      <b>1. Reads your sentence.</b> Works out what the forecast is about, what number
+      was claimed, and how far ahead it looks. If a sentence names shares, crypto,
+      gold, housing, oil or a currency, that is caught first, even when the sentence
+      also contains a word like "growth" or "rates".<br><br>
+      <b>2. Looks for a measured track record.</b> Only the four survey variables have
+      one. If there is none, it stops.<br><br>
+      <b>3. Measures the miss.</b> Pulls the mean absolute error at that exact horizon —
+      the average size of the gap between forecast and reality.<br><br>
+      <b>4. Checks the shape of the misses.</b> For a normal bell curve, mean absolute
+      error divided by root-mean-square error is always 0.798. Lower than that means the
+      big misses are bigger than a bell curve allows. For all four variables a year out,
+      it is lower: inflation 0.68, the T-bill 0.74, unemployment 0.56, GDP growth 0.49.
+      So the tidy two-sigma band that finance tools like to draw would make these
+      forecasts look safer than they were. The agent says so instead of hiding it.<br><br>
+      <b>5. Writes it down.</b> It never edits the number you were given. It puts the
+      measured miss either side of it, and shows the worse band as well as the typical one.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Where it refuses</h2>
+    <p class="note">
+      It will not answer for anything without a scored record — a single share, crypto,
+      house prices, gold, oil, a currency.<br><br>
+      It will not answer beyond four quarters, because the survey never asked beyond
+      four quarters. A ten-year claim gets a refusal, not a wider range.<br><br>
+      It will not tell you what to do with your money. It is not advice, and the figures
+      are for the United States.<br><br>
+      There is a test in the project that fails the build if any answer ever starts
+      talking like a forecaster — if the words "we predict", "we expect", "will be",
+      "will hit" or "guarantee" appear in anything the agent says.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>How AI is used, honestly</h2>
+    <p class="note">
+      Two parts, and neither invents a number.<br><br>
+      The <b>reading</b> step is a classifier over the sentence: it matches the subject
+      against the words people actually use, pulls the claimed figure out without
+      mistaking a date or a horizon for it, and maps phrases like "next year" or
+      "in six months" onto survey horizons.<br><br>
+      The <b>uncertainty</b> step is the honest part. Rather than modelling the economy,
+      it models <b>forecast error</b> — it learns from the published error distribution
+      how wrong a forecast of this kind, at this distance, has actually been, and
+      reports the tail diagnostic that says whether a bell curve is safe to assume here.
+      All of it runs in your browser. Nothing you type is sent anywhere, and it works
+      with the connection off.<br><br>
+      The ideas and the code in this project were written with AI assistance
+      (Claude Code). The data was not generated: it was downloaded from the
+      Philadelphia Fed and parsed, and the tests check the parsed numbers against the
+      published table.
+    </p>
+  </section>
+
+  <p class="srcs"><a href="index.html">Back</a></p>
+</main>
+</body>
+</html>
